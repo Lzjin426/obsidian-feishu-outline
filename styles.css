@@ -1,0 +1,219 @@
+/* The outline shares the viewport with the page, never covers it. */
+.workspace-leaf-content[data-type="markdown"] .view-content.fo-host {
+  position: relative;
+}
+
+.fo-host.fo-reflow :is(.cm-scroller, .markdown-preview-view) {
+  /* Preserve the viewport width used by note-width plugins. Only its inner
+     page column gives space to the outline. */
+  padding-inline-start: calc(var(--fo-base-padding, 0px) + var(--fo-inset, 0px)) !important;
+}
+
+/* Cached width/height attributes must not stretch an image when its column
+   becomes narrower than its requested width. */
+.fo-host.fo-reflow .image-embed img {
+  height: auto;
+}
+
+.fo-root {
+  --fo-text: #595f68;
+  --fo-active: #1456f0;
+  --fo-hover: #f5f6f7;
+  position: absolute;
+  inset-block-start: var(--fo-top, 0px);
+  inset-inline-start: 0;
+  z-index: 6;
+  width: 52px;
+  height: 60px;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--fo-text);
+  text-align: start;
+  pointer-events: none;
+}
+
+.theme-dark .fo-root {
+  --fo-text: var(--text-muted);
+  --fo-active: #7aa2ff;
+  --fo-hover: var(--background-modifier-hover);
+}
+
+.fo-root[data-open="true"] {
+  width: var(--fo-panel-width, 300px);
+  height: calc(100% - var(--fo-top, 0px));
+}
+
+.fo-root button {
+  appearance: none;
+  -webkit-appearance: none;
+  box-shadow: none;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: normal;
+  text-transform: none;
+  cursor: pointer;
+}
+
+.fo-root .fo-trigger,
+.fo-root .fo-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  min-width: 28px;
+  min-height: 28px;
+  padding: 0;
+  margin: 16px 0 0 12px;
+  pointer-events: auto;
+}
+
+.fo-root .fo-trigger {
+  margin-inline-start: var(--fo-trigger-left, 12px);
+}
+
+.fo-root .fo-trigger:hover,
+.fo-root .fo-trigger:focus-visible {
+  color: var(--fo-active);
+  background: transparent;
+}
+
+.fo-root .fo-close:hover {
+  background: var(--fo-hover);
+}
+
+.fo-root button:focus-visible {
+  outline: 2px solid var(--fo-active);
+  outline-offset: 2px;
+}
+
+.fo-root [hidden] {
+  display: none !important;
+}
+
+.fo-panel {
+  max-height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  pointer-events: auto;
+  background: transparent;
+}
+
+.fo-root .fo-close {
+  flex-shrink: 0;
+}
+
+.fo-document-title {
+  margin: 4px 20px 6px;
+  flex-shrink: 0;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 22px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fo-list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  padding-bottom: 20px;
+  scrollbar-width: thin;
+}
+
+.fo-root .fo-heading {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  min-height: 30px;
+  height: auto;
+  padding: 4px 20px 4px calc(20px + var(--fo-depth, 0) * 14px);
+  margin: 0;
+  border-radius: 0;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 22px;
+  text-align: start;
+}
+
+.fo-root .fo-heading:hover {
+  background: var(--fo-hover);
+}
+
+.fo-root .fo-heading.is-active {
+  color: var(--fo-active);
+}
+
+.fo-heading-label {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fo-heading-label :is(p, h1, h2, h3, h4, h5, h6) {
+  display: inline;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  font: inherit;
+  color: inherit;
+}
+
+.fo-heading-label mjx-container {
+  margin: 0 !important;
+  font-size: 100% !important;
+}
+
+/* Heading emphasis follows the outline color, including the active state. */
+.fo-heading-label :is(strong, b, em, i, mark, code) {
+  color: inherit !important;
+}
+
+.fo-heading-label mjx-container[display="true"] {
+  display: inline-block;
+}
+
+.fo-empty {
+  padding: 4px 20px;
+  color: var(--fo-text);
+}
+
+.fo-tooltip {
+  position: fixed;
+  z-index: var(--layer-tooltip, 1000);
+  padding: 8px 12px;
+  border: none;
+  border-radius: 6px;
+  background: #1d2025;
+  color: #fff;
+  box-shadow: 0 4px 12px #1f23291f;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 18px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.fo-tooltip::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  left: 12px;
+  width: 8px;
+  height: 8px;
+  background: inherit;
+  transform: rotate(45deg);
+}

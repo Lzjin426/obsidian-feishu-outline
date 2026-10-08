@@ -1,0 +1,9 @@
+{
+  "id": "feishu-outline",
+  "name": "Feishu Outline",
+  "version": "0.1.1",
+  "minAppVersion": "1.4.0",
+  "description": "飞书风格的文档左上角浮动目录，支持公式、章节跳转和滚动高亮。",
+  "author": "Fullstop",
+  "isDesktopOnly": true
+}
