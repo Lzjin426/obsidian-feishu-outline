@@ -46,6 +46,11 @@ function outlineInset(edge, bodyLeft, padding) {
   return Math.max(0, Math.min(2 * (edge - bodyLeft), edge - padding));
 }
 
+function outlinePanelWidth(preferredWidth, gutter) {
+  // Keep room for the heading text after indentation and row padding.
+  return Math.min(preferredWidth, Math.max(220, Math.floor(gutter)));
+}
+
 function createIcon(doc, kind) {
   const ns = "http://www.w3.org/2000/svg";
   const svg = doc.createElementNS(ns, "svg");
@@ -252,6 +257,7 @@ class OutlineOverlay extends Component {
       // Resume unfinished batches on the next open.
       this.clearRenderedLabels();
     }
+    if (!this.destroyed && generation === this.generation && this.open) this.scheduleFrame(true);
   }
 
   layout() {
@@ -272,14 +278,20 @@ class OutlineOverlay extends Component {
     const bodyLeft = body.getBoundingClientRect().left - hostBounds.left;
     const padding = parseFloat(this.win.getComputedStyle(scroller).paddingLeft) || 0;
     this.host.style.setProperty("--fo-base-padding", `${padding}px`);
-    // Keep a useful document column even in a split pane. Long labels elide;
-    // the outline must never take most of the document's width.
-    const width = Math.min(300, hostBounds.width * 0.38);
-    const edge = this.open ? width + 16 : 32;
+    const gap = 16;
+    const maxWidth = Math.min(300, hostBounds.width * 0.38);
+    let edge = 32;
+    if (this.open) {
+      this.root.style.setProperty("--fo-panel-min-width", `${Math.min(120, maxWidth)}px`);
+      this.root.style.setProperty("--fo-panel-max-width", `${maxWidth}px`);
+      const preferredWidth = this.root.getBoundingClientRect().width;
+      const width = outlinePanelWidth(preferredWidth, bodyLeft - gap);
+      this.root.style.setProperty("--fo-panel-max-width", `${width}px`);
+      edge = width + gap;
+    }
     const inset = outlineInset(edge, bodyLeft, padding);
     this.host.style.setProperty("--fo-inset", `${inset}px`);
     this.host.classList.toggle("fo-reflow", inset > 0);
-    this.root.style.setProperty("--fo-panel-width", `${width}px`);
     this.root.style.setProperty("--fo-trigger-left", `${Math.min(12, Math.max(0, bodyLeft - 32))}px`);
   }
 
@@ -478,6 +490,7 @@ module.exports = class FeishuOutlinePlugin extends Plugin {
   static activeHeadingIndex = activeHeadingIndex;
   static outlineSignature = outlineSignature;
   static outlineInset = outlineInset;
+  static outlinePanelWidth = outlinePanelWidth;
 
   onload() {
     this.overlays = new Map();

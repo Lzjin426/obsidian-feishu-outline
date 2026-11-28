@@ -97,6 +97,18 @@ test('identical input does not request a redundant label rebuild', () => {
 test('a wide page uses existing whitespace without moving the body', () => {
   assert.equal(plugin.outlineInset(316, 360, 32), 0);
 });
+
+test('a short outline fits the gutter without moving the page', () => {
+  const width = plugin.outlinePanelWidth(120, 125);
+  assert.equal(width, 120);
+  assert.equal(plugin.outlineInset(width + 16, 141, 32), 0);
+});
+
+test('long headings keep a readable width and yield to the split pane limit', () => {
+  assert.equal(plugin.outlinePanelWidth(300, 125), 220);
+  assert.equal(plugin.outlinePanelWidth(300, 253), 253);
+  assert.equal(plugin.outlinePanelWidth(180, 24), 180);
+});
 test('a centered page moves only enough to clear the outline', () => {
   const inset = plugin.outlineInset(316, 250, 32);
   assert.equal(250 + inset / 2, 316);

@@ -40,7 +40,9 @@
 }
 
 .fo-root[data-open="true"] {
-  width: var(--fo-panel-width, 300px);
+  width: fit-content;
+  min-width: var(--fo-panel-min-width, 120px);
+  max-width: var(--fo-panel-max-width, 300px);
   height: calc(100% - var(--fo-top, 0px));
 }
 
@@ -110,6 +112,7 @@
 
 .fo-document-title {
   margin: 4px 20px 6px;
+  contain: inline-size;
   flex-shrink: 0;
   font-size: 14px;
   font-weight: 500;
