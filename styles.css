@@ -3,7 +3,7 @@
   position: relative;
 }
 
-.fo-host.fo-reflow :is(.cm-scroller, .markdown-preview-view) {
+.fo-host.fo-reflow :is(.cm-scroller:not(:where(.cm-table-widget .cm-scroller)), .markdown-preview-view) {
   /* Preserve the viewport width used by note-width plugins. Only its inner
      page column gives space to the outline. */
   padding-inline-start: calc(var(--fo-base-padding, 0px) + var(--fo-inset, 0px)) !important;
